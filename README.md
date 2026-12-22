@@ -8,6 +8,8 @@ Tests **both** `jarvis2` permanent-unlock vectors and GhostLock readiness over A
 3. **Vendor SELinux & `systemcontrol` metadata:** Checks `/vendor/etc/selinux/*.cil` allow rules for `drm_device` / `systemcontrol_hwservice` and `systemcontrol` / `libpqcontrol` SHA-256 hashes.
 4. **Device, kernel & partition layout:** Build/bootloader/slot properties (serial redacted), kernel match, `/dev/tee*` labels, and `init_boot`/`boot` layout.
 
+See **[`PLAN.md`](PLAN.md)** for the full permanent unlock + Magisk root rollout plan once the v2.0 report comes back.
+
 ---
 
 ## Already Cloned Earlier? Update First
