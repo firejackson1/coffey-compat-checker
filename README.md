@@ -1,7 +1,20 @@
-# Coffey Compatibility Checker (Standalone)
+# Coffey Compatibility Checker v2.0 (Standalone)
 
-Read-only diagnostic script for the **2025 onn. 4K Plus (`coffey`)**.
-It checks device properties, kernel version/architecture, `/dev/tee*` permissions, and partition layout over ADB, then saves a **serial-redacted** JSON report file (`coffey-report-<timestamp>.json`) to send back.
+Non-destructive diagnostic script for the **2025 onn. 4K Plus (`coffey`)**.
+Tests **both** `jarvis2` permanent-unlock vectors and GhostLock readiness over ADB, then saves a **serial-redacted** JSON report file (`coffey-report-<timestamp>.json`) to send back:
+
+1. **Direct `/dev/tee0` OP-TEE AVB TA probe (`bin/read_state`):** Read-only check (`TA_AVB_CMD_READ_LOCK_STATE`, command 2) from `adb shell`.
+2. **App-only `ISystemControl` probe (`bin/ssmpoc-info-sdk34.apk` & `bin/ssmpoc-leak-sdk34.apk`):** Safe Stage 0 + Stage 1 probes adapted from [`tlsnine/ONN-4K-Pro-Simple`](https://github.com/tlsnine/ONN-4K-Pro-Simple) (automatically uninstalled afterward).
+3. **Vendor SELinux & `systemcontrol` metadata:** Checks `/vendor/etc/selinux/*.cil` allow rules for `drm_device` / `systemcontrol_hwservice` and `systemcontrol` / `libpqcontrol` SHA-256 hashes.
+4. **Device, kernel & partition layout:** Build/bootloader/slot properties (serial redacted), kernel match, `/dev/tee*` labels, and `init_boot`/`boot` layout.
+
+---
+
+## Already Cloned Earlier? Update First
+```bash
+cd coffey-compat-checker
+git pull
+```
 
 ---
 
@@ -45,3 +58,9 @@ It checks device properties, kernel version/architecture, `/dev/tee*` permission
    ```
    *(If connecting over Wi-Fi instead of USB, run `python3 coffey_check.py --target <TV-IP>:5555`.)*
 3. Send back the **`coffey-report-<timestamp>.json`** file created in that folder.
+
+---
+
+## Credits
+* `read_state` read-only OP-TEE AVB probe from [`openensemble/onn-4k-pro-2026-unlock-root`](https://github.com/openensemble/onn-4k-pro-2026-unlock-root) / [`firejackson1/onn-14-oneclick-unlock-root`](https://github.com/firejackson1/onn-14-oneclick-unlock-root).
+* `ssmpoc-info-sdk34.apk` & `ssmpoc-leak-sdk34.apk` read-only probes from [`tlsnine/ONN-4K-Pro-Simple`](https://github.com/tlsnine/ONN-4K-Pro-Simple).
